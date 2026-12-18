@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="PRIMAL — enter the wild.">
+  <title>PRIMAL — Enter the Wild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span><span>PRIMAL</span></div>
+    <div class="top-status"><span class="status-dot"></span><span id="server-status">CONNECTING</span><span class="separator">/</span><span id="player-count">0 PLAYERS</span></div>
+  </header>
+
+  <main class="panel-wrap" id="menu">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE WILD IS CALLING</div>
+      <h1>ENTER<br><span>THE WILD.</span></h1>
+      <p class="intro">Move with your hands. Climb anything. Survive together.</p>
+      <div class="feature-row">
+        <span><i class="feature-dot"></i> HAND-POWERED MOVEMENT</span>
+        <span><i class="feature-dot"></i> REAL MULTIPLAYER</span>
+        <span><i class="feature-dot"></i> BUILT FOR QUEST</span>
+      </div>
+    </section>
+
+    <section class="play-card">
+      <div class="card-heading"><span>01 / YOUR SESSION</span><span class="live-label">LIVE WORLD</span></div>
+      <label for="player-name">PLAYER NAME</label>
+      <input id="player-name" maxlength="16" value="Primal" autocomplete="nickname">
+      <button id="create-room" class="primary-btn"><span>CREATE A ROOM</span><b>↗</b></button>
+      <div class="or-line"><span></span> OR JOIN YOUR PACK <span></span></div>
+      <div class="join-row"><input id="room-code" maxlength="5" placeholder="ROOM CODE" autocomplete="off"><button id="join-room" class="join-btn">JOIN</button></div>
+      <div class="room-info" id="room-info">Not in a room yet.</div>
+      <button id="start-vr" class="vr-btn"><span>◉</span> ENTER VR</button>
+      <p class="small-note" id="vr-note">Open this page in Meta Quest Browser for immersive VR.</p>
+    </section>
+  </main>
+
+  <div class="hud" id="hud" hidden>
+    <div class="hud-left"><strong>PRIMAL</strong><span id="hud-room">SOLO SESSION</span></div>
+    <div class="hud-center" id="hud-hint">SQUEEZE TO GRAB · PUSH TO MOVE</div>
+    <button id="leave-room" class="leave-btn">LEAVE ROOM</button>
+  </div>
+  <div class="crosshair" id="crosshair"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
