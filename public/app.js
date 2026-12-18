@@ -399,11 +399,19 @@ byId("start-vr").addEventListener("click", async () => {
       requiredFeatures: ["local-floor"],
       optionalFeatures: ["bounded-floor", "hand-tracking"]
     });
+    camera.position.set(0, 0, 0);
+    camera.rotation.set(0, 0, 0);
+    rig.position.set(0, 0, 0);
+    rig.rotation.set(0, 0, 0);
     await renderer.xr.setSession(session);
     byId("menu").style.display = "none";
     byId("hud").hidden = false;
     toast("Welcome to the jungle. Squeeze a controller to grab.");
     session.addEventListener("end", () => {
+      camera.position.set(0, 1.62, 4);
+      camera.rotation.set(0, 0, 0);
+      rig.position.set(0, 0, 4);
+      rig.rotation.set(0, 0, 0);
       byId("menu").style.display = "flex";
       byId("hud").hidden = true;
     });
