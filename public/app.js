@@ -372,8 +372,13 @@ function sendPlayerState(now) {
   lastNetworkSend = now;
   const head = new THREE.Vector3();
   camera.getWorldPosition(head);
+  head.sub(rig.position);
   const rotation = new THREE.Euler().setFromQuaternion(rig.quaternion, "YXZ");
-  const hands = grips.map(g => { const p = new THREE.Vector3(); g.getWorldPosition(p); return p.toArray(); });
+  const hands = grips.map(g => {
+    const p = new THREE.Vector3();
+    g.getWorldPosition(p);
+    return p.sub(rig.position).toArray();
+  });
   sendSocket({
     type: "player_state",
     state: {
